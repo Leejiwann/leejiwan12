@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>protect your data | 10대를 위한 실시간 보안 & 개인정보 진단기</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Pretendard -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Inter', 'Pretendard', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#050507',
+                        cardDark: '#111114',
+                        peachCoral: '#F4A28C',
+                        coralGlow: '#FF7A45',
+                        crimsonGlow: '#E84A27',
+                        cyberBlue: '#2D387A',
+                        cyberCyan: '#1B4B5A',
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-reverse': 'floatReverse 10s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg) scale(1)' },
+                            '50%': { transform: 'translateY(-18px) rotate(4deg) scale(1.03)' },
+                        },
+                        floatReverse: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg) scale(1)' },
+                            '50%': { transform: 'translateY(16px) rotate(-5deg) scale(0.97)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.65' },
+                            '50%': { opacity: '0.95' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050507;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Iridescent 3D Glassmorphic Orb Styling (Inspired by Reference Image) */
+        .iridescent-orb {
+            background: radial-gradient(circle at 30% 25%, rgba(255, 122, 69, 0.45) 0%, rgba(232, 74, 39, 0.25) 28%, rgba(45, 56, 122, 0.35) 62%, rgba(5, 5, 7, 0.9) 100%);
+            box-shadow:
+                inset 0 0 40px rgba(255, 160, 120, 0.55),
+                inset -18px -20px 50px rgba(79, 123, 255, 0.55),
+                inset 15px -10px 35px rgba(27, 75, 90, 0.6),
+                0 0 80px rgba(255, 122, 69, 0.18),
+                0 0 110px rgba(45, 56, 122, 0.25);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%;
+        }
+
+        .iridescent-orb-secondary {
+            background: radial-gradient(circle at 70% 30%, rgba(255, 184, 140, 0.4) 0%, rgba(232, 74, 39, 0.2) 35%, rgba(56, 189, 248, 0.25) 70%, rgba(5, 5, 7, 0.95) 100%);
+            box-shadow:
+                inset 12px 12px 35px rgba(255, 140, 90, 0.5),
+                inset -15px -15px 40px rgba(99, 102, 241, 0.5),
+                0 0 60px rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 58% 42% 45% 55% / 52% 58% 42% 48%;
+        }
+
+        .mini-iridescent-orb {
+            background: radial-gradient(circle at 35% 30%, rgba(255, 122, 69, 0.45) 0%, rgba(17, 17, 20, 0.92) 55%, rgba(45, 56, 122, 0.5) 100%);
+            box-shadow:
+                inset 0 4px 16px rgba(255, 150, 100, 0.65),
+                inset -6px -8px 20px rgba(79, 123, 255, 0.65),
+                inset 6px -4px 14px rgba(52, 211, 153, 0.4),
+                0 10px 30px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 46% 54% 58% 42% / 44% 48% 52% 56%;
+        }
+
+        /* Glassmorphism Surfaces */
+        .glass-panel {
+            background: rgba(17, 17, 20, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .glass-pill {
+            background: rgba(24, 24, 28, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050507;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-coralGlow/30 selection:text-white">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-obsidian/70 backdrop-blur-md border-b border-white/[0.06]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-7 h-7 rounded-full mini-iridescent-orb flex items-center justify-center">
+                    <span class="w-2 h-2 rounded-full bg-white/90"></span>
+                </div>
+                <span class="font-display font-semibold tracking-tight text-white text-base sm:text-lg">
+                    cybershield<span class="text-peachCoral">.teen</span>
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm text-gray-400">
+                <a href="#password-analyzer" class="hover:text-white transition-colors">비밀번호 진단기</a>
+                <a href="#leak-simulator" class="hover:text-white transition-colors">유출 위험도 체크</a>
+                <a href="#phishing-guide" class="hover:text-white transition-colors">피싱·스미싱 예방</a>
+                <a href="#phishing-quiz" class="hover:text-white transition-colors">실전 판별 퀴즈</a>
+            </nav>
+
+            <a href="#password-analyzer" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white/[0.07] hover:bg-white/[0.14] text-white border border-white/10 transition-all">
+                무료 진단 시작
+            </a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         1. HERO SECTION (Inspired by Reference Layout & 3D Iridescent Blobs)
+    ====================================================================== -->
+    <section class="relative min-h-screen pt-28 pb-20 px-4 sm:px-6 flex flex-col justify-center items-center overflow-hidden">
+        <!-- Ambient Background Radial Glows -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-coralGlow/15 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[420px] h-[420px] bg-cyberBlue/25 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="max-w-5xl w-full mx-auto relative z-10 flex flex-col items-center">
+
+            <!-- Floating Top Stat Badge (Mobile & Desktop) -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs text-gray-300 mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>고1 정보보안 탐구 프로젝트 · 100% 브라우저 로컬 암호화 분석</span>
+            </div>
+
+            <!-- Main Visual Composition: Layered Typography + Iridescent 3D Orbs -->
+            <div class="relative w-full max-w-4xl py-8 sm:py-14 flex flex-col items-center justify-center">
+
+                <!-- Primary 3D Iridescent Blob Visual -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[270px] h-[270px] sm:w-[390px] sm:h-[390px] iridescent-orb animate-float-slow pointer-events-none z-0"></div>
+                <!-- Secondary 3D Iridescent Blob Visual -->
+                <div class="hidden sm:block absolute top-[58%] left-[56%] -translate-x-1/2 -translate-y-1/2 w-[260px] h-[240px] iridescent-orb-secondary animate-float-reverse pointer-events-none z-0"></div>
+
+                <!-- Left Floating Stat Badge (+1.5B) -->
+                <div class="hidden md:flex flex-col items-start absolute left-2 lg:left-6 top-16 z-20 glass-pill px-4 py-3 rounded-2xl">
+                    <span class="font-display text-2xl font-medium text-white tracking-tight">+1.5B</span>
+                    <span class="text-[11px] text-gray-400 mt-0.5">전 세계 유출 계정 패턴 반영</span>
+                </div>
+
+                <!-- Right Floating Stat Badge (0.01s) -->
+                <div class="hidden md:flex flex-col items-start absolute right-2 lg:right-6 bottom-16 z-20 glass-pill px-4 py-3 rounded-2xl">
+                    <span class="font-display text-2xl font-medium text-white tracking-tight">0.01초</span>
+                    <span class="text-[11px] text-gray-400 mt-0.5">취약 비밀번호 해독 소요 시간</span>
+                </div>
+
+                <!-- Asymmetric Display Headline ("protect your data") -->
+                <h1 class="relative z-10 font-display font-medium text-5xl sm:text-7xl md:text-[84px] leading-[0.98] tracking-[-0.03em] text-white text-center select-none">
+                    <span class="block sm:-ml-16">protect</span>
+                    <span class="block sm:ml-24 text-white/95">your data</span>
+                </h1>
+
+                <!-- Korean Subtitle -->
+                <p class="relative z-10 mt-6 text-center text-sm sm:text-base md:text-lg text-gray-300 max-w-xl leading-relaxed font-normal px-2">
+                    10대를 위한 실시간 <strong class="text-white font-semibold">비밀번호 안전도 분석</strong> &amp; <strong class="text-white font-semibold">디지털 보안 가이드</strong>.<br class="hidden sm:inline">
+                    내 계정이 해킹으로부터 얼마나 안전한지 지금 바로 확인해 보세요.
+                </p>
+
+                <!-- Reference-Style Pill Control Bar CTA -->
+                <div class="relative z-20 mt-8 p-1.5 rounded-full glass-pill flex items-center gap-2 shadow-2xl max-w-md w-full sm:w-auto">
+                    <div class="flex items-center gap-2 pl-4 pr-3 py-2 text-xs sm:text-sm text-gray-300 truncate">
+                        <i class="fa-solid fa-shield-halved text-peachCoral"></i>
+                        <span>내 비밀번호 보안 점수 확인하기</span>
+                    </div>
+                    <a href="#password-analyzer" class="shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-obsidian bg-gradient-to-r from-[#F4A28C] to-[#E88D72] hover:brightness-110 transition-all shadow-[0_0_25px_rgba(244,162,140,0.45)]">
+                        보안 진단 시작하기
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile Stat Badges Row -->
+            <div class="grid grid-cols-3 gap-2.5 w-full max-w-lg md:hidden mt-2 relative z-10">
+                <div class="glass-panel rounded-2xl p-3 text-center">
+                    <div class="font-display text-lg font-semibold text-white">+1.5B</div>
+                    <div class="text-[11px] text-gray-400">유출 패턴 분석</div>
+                </div>
+                <div class="glass-panel rounded-2xl p-3 text-center">
+                    <div class="font-display text-lg font-semibold text-peachCoral">0.01초</div>
+                    <div class="text-[11px] text-gray-400">취약 암호 해독</div>
+                </div>
+                <div class="glass-panel rounded-2xl p-3 text-center">
+                    <div class="font-display text-lg font-semibold text-emerald-400">100%</div>
+                    <div class="text-[11px] text-gray-400">로컬 안전 처리</div>
+                </div>
+            </div>
+
+            <!-- Security Standards / Tech Pill Grid (Inspired by Partner Logos Row) -->
+            <div class="w-full max-w-4xl mt-14 relative z-10">
+                <p class="text-center text-xs text-gray-500 uppercase tracking-widest mb-4">적용된 보안 분석 알고리즘 및 기준</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-cardDark border border-white/[0.07] rounded-xl py-4 px-4 flex items-center justify-center gap-2.5 text-gray-300 hover:border-white/20 transition-colors">
+                        <i class="fa-solid fa-key text-peachCoral"></i>
+                        <span class="font-display font-medium text-sm">Entropy Bit</span>
+                    </div>
+                    <div class="bg-cardDark border border-white/[0.07] rounded-xl py-4 px-4 flex items-center justify-center gap-2.5 text-gray-300 hover:border-white/20 transition-colors">
+                        <i class="fa-solid fa-microchip text-sky-400"></i>
+                        <span class="font-display font-medium text-sm">Brute-Force</span>
+                    </div>
+                    <div class="bg-cardDark border border-white/[0.07] rounded-xl py-4 px-4 flex items-center justify-center gap-2.5 text-gray-300 hover:border-white/20 transition-colors">
+                        <i class="fa-solid fa-user-shield text-indigo-400"></i>
+                        <span class="font-display font-medium text-sm">Zero-Server</span>
+                    </div>
+                    <div class="bg-cardDark border border-white/[0.07] rounded-xl py-4 px-4 flex items-center justify-center gap-2.5 text-gray-300 hover:border-white/20 transition-colors">
+                        <i class="fa-solid fa-building-shield text-emerald-400"></i>
+                        <span class="font-display font-medium text-sm">KISA 가이드</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         2. INTERACTIVE PASSWORD STRENGTH & CRACK-TIME ANALYZER
+    ====================================================================== -->
+    <section id="password-analyzer" class="py-20 px-4 sm:px-6 relative">
+        <div class="max-w-4xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-10">
+                <span class="text-xs font-medium uppercase tracking-widest text-peachCoral">Real-time Entropy Engine</span>
+                <h2 class="text-3xl sm:text-4xl font-semibold text-white mt-2 tracking-tight">내 비밀번호 안전도 진단기</h2>
+                <p class="text-sm sm:text-base text-gray-400 mt-3 max-w-xl mx-auto">
+                    평소 사용하는 비밀번호 구조나 테스트하고 싶은 암호를 입력해 보세요. 엔트로피(정보량)를 계산해 슈퍼컴퓨터 해킹 예상 시간을 알려드립니다.
+                </p>
+            </div>
+
+            <!-- Main Analyzer Glass Card -->
+            <div class="glass-panel rounded-[24px] p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                <!-- Privacy Assurance Badge -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-white/[0.08]">
+                    <div class="inline-flex items-center gap-2 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>입력한 비밀번호는 서버로 전송되지 않으며 브라우저 내에서만 계산됩니다</span>
+                    </div>
+                    <button id="generate-pw-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium text-obsidian bg-peachCoral hover:brightness-110 px-3.5 py-1.5 rounded-full transition-all cursor-pointer">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>강력한 비밀번호 자동 생성</span>
+                    </button>
+                </div>
+
+                <!-- Password Input Box -->
+                <div class="relative">
+                    <label for="password-input" class="sr-only">비밀번호 입력</label>
+                    <input
+                        type="password"
+                        id="password-input"
+                        placeholder="테스트할 비밀번호를 입력하세요 (예: student2026!)"
+                        autocomplete="off"
+                        class="w-full bg-obsidian/90 border border-white/15 focus:border-peachCoral focus:ring-2 focus:ring-peachCoral/25 rounded-2xl py-4 pl-5 pr-24 text-base sm:text-lg text-white placeholder-gray-500 outline-none transition-all font-mono"
+                    />
+                    <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                        <button id="copy-pw-btn" type="button" title="비밀번호 복사" class="p-2.5 text-gray-400 hover:text-white rounded-xl hover:bg-white/10 transition-colors">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                        <button id="toggle-pw-btn" type="button" title="비밀번호 보기/숨기기" class="p-2.5 text-gray-400 hover:text-white rounded-xl hover:bg-white/10 transition-colors">
+                            <i id="toggle-pw-icon" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar & Security Level -->
+                <div class="mt-6">
+                    <div class="flex items-center justify-between text-sm mb-2">
+                        <span class="text-gray-400">보안 등급: <strong id="strength-label" class="text-gray-300 font-semibold">입력 대기 중</strong></span>
+                        <span id="entropy-bits" class="font-mono text-xs text-gray-400">0 bits</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-white/[0.07] rounded-full overflow-hidden">
+                        <div id="strength-bar" class="h-full w-0 bg-gray-600 rounded-full transition-all duration-300"></div>
+                    </div>
+                </div>
+
+                <!-- Crack Time & Warning Highlight Box -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                    <div class="bg-obsidian/80 border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between">
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i class="fa-solid fa-stopwatch text-peachCoral"></i>
+                            <span>해킹(무차별 대입 공격) 예상 소요 시간</span>
+                        </div>
+                        <div id="crack-time-display" class="text-2xl sm:text-3xl font-bold text-white mt-2 tracking-tight">
+                            -
+                        </div>
+                        <p id="crack-time-desc" class="text-xs text-gray-500 mt-1">
+                            초당 100억 회 연산(GPU 클러스터) 기준 추정치
+                        </p>
+                    </div>
+
+                    <div class="bg-obsidian/80 border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between">
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-400"></i>
+                            <span>취약 패턴 및 개인정보 탐지</span>
+                        </div>
+                        <div id="pattern-warning" class="text-sm font-medium text-gray-300 mt-2 leading-relaxed">
+                            비밀번호를 입력하면 연속된 숫자, 키보드 배열, 연도 패턴 등을 실시간으로 검사합니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6-Point Checklist Indicators -->
+                <div class="mt-6 pt-6 border-t border-white/[0.08]">
+                    <p class="text-xs text-gray-400 mb-3 font-medium">보안 구성 요소 체크리스트</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+                        <div id="chk-length" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.06] text-gray-400 transition-colors">
+                            <i class="fa-regular fa-circle-xmark text-gray-500"></i>
+                            <span>8자 이상 길이 (12자 권장)</span>
+                        </div>
+                        <div id="chk-upper" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.06] text-gray-400 transition-colors">
+                            <i class="fa-regular fa-circle-xmark text-gray-500"></i>
+                            <span>영문 대문자 (A-Z)</span>
+                        </div>
+                        <div id="chk-lower" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.06] text-gray-400 transition-colors">
+                            <i class="fa-regular fa-circle-xmark text-gray-500"></i>
+                            <span>영문 소문자 (a-z)</span>
+                        </div>
+                        <div id="chk-number" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.06] text-gray-400 transition-colors">
+                            <i class="fa-regular fa-circle-xmark text-gray-500"></i>
+                            <span>숫자 포함 (0-9)</span>
+                        </div>
+                        <div id="chk-special" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.06] text-gray-400 transition-colors">
+                            <i class="fa-regular fa-circle-xmark text-gray-500"></i>
+                            <span>특수문자 (!@#$ 등)</span>
+                        </div>
+                        <div id="chk-pattern" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.06] text-gray-400 transition-colors">
+                            <i class="fa-regular fa-circle-xmark text-gray-500"></i>
+                            <span>단순·반복 패턴 없음</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. PERSONAL DATA LEAK SELF-CHECK & EXPOSURE SIMULATOR
+    ====================================================================== -->
+    <section id="leak-simulator" class="py-20 px-4 sm:px-6 relative">
+        <div class="max-w-4xl mx-auto">
+            <!-- Mid-page Banner Style Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-medium uppercase tracking-widest text-sky-400">Exposure Risk Simulator</span>
+                    <h2 class="text-3xl sm:text-4xl font-semibold text-white mt-2 tracking-tight">내 개인정보 유출 위험도 자가진단</h2>
+                    <p class="text-sm sm:text-base text-gray-400 mt-2">
+                        나에게 해당하는 습관을 모두 선택해 보세요. 10대 청소년의 실제 계정 탈취 사례를 바탕으로 위험 지수를 계산합니다.
+                    </p>
+                </div>
+                <button id="reset-leak-btn" type="button" class="self-start md:self-auto px-4 py-2 rounded-full text-xs text-gray-300 border border-white/20 hover:bg-white/10 transition-colors">
+                    선택 초기화
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Interactive Checklist (7 cols) -->
+                <div class="lg:col-span-7 flex flex-col gap-3" id="leak-checklist">
+                    <label class="glass-panel rounded-2xl p-4 flex items-start gap-3.5 cursor-pointer hover:border-white/25 transition-all select-none">
+                        <input type="checkbox" class="leak-checkbox mt-1 w-5 h-5 rounded accent-[#F4A28C] cursor-pointer" data-weight="25" data-tip="크리덴셜 스터핑(Credential Stuffing) 공격을 막기 위해 사이트마다 다른 비밀번호를 사용하세요.">
+                        <div>
+                            <div class="text-sm sm:text-base font-medium text-white">여러 사이트(게임, SNS, 포털)에서 동일한 비밀번호를 사용한다</div>
+                            <div class="text-xs text-gray-400 mt-1">한 곳만 뚫려도 내 모든 계정이 연쇄 해킹될 수 있습니다.</div>
+                        </div>
+                    </label>
+
+                    <label class="glass-panel rounded-2xl p-4 flex items-start gap-3.5 cursor-pointer hover:border-white/25 transition-all select-none">
+                        <input type="checkbox" class="leak-checkbox mt-1 w-5 h-5 rounded accent-[#F4A28C] cursor-pointer" data-weight="20" data-tip="SNS 프로필이나 학교 정보로 생일·전화번호를 유추하는 사회공학적 해킹이 매우 흔합니다.">
+                        <div>
+                            <div class="text-sm sm:text-base font-medium text-white">생년월일, 전화번호 뒷자리, 이름 이니셜이 비밀번호에 들어있다</div>
+                            <div class="text-xs text-gray-400 mt-1">지인이나 해커가 가장 먼저 대입해 보는 정보입니다.</div>
+                        </div>
+                    </label>
+
+                    <label class="glass-panel rounded-2xl p-4 flex items-start gap-3.5 cursor-pointer hover:border-white/25 transition-all select-none">
+                        <input type="checkbox" class="leak-checkbox mt-1 w-5 h-5 rounded accent-[#F4A28C] cursor-pointer" data-weight="25" data-tip="인스타그램, 디스코드, 네이버 설정에서 앱 인증(OTP) 기반 2단계 인증을 반드시 활성화하세요.">
+                        <div>
+                            <div class="text-sm sm:text-base font-medium text-white">SNS나 게임 계정에 2단계 인증(2FA)을 켜두지 않았다</div>
+                            <div class="text-xs text-gray-400 mt-1">2단계 인증만 켜도 계정 탈취의 99%를 차단할 수 있습니다.</div>
+                        </div>
+                    </label>
+
+                    <label class="glass-panel rounded-2xl p-4 flex items-start gap-3.5 cursor-pointer hover:border-white/25 transition-all select-none">
+                        <input type="checkbox" class="leak-checkbox mt-1 w-5 h-5 rounded accent-[#F4A28C] cursor-pointer" data-weight="15" data-tip="단축 URL(bit.ly 등)이나 무료 아이템·기프티콘 링크는 클릭 전 공식 사이트 여부를 먼저 확인하세요.">
+                        <div>
+                            <div class="text-sm sm:text-base font-medium text-white">출처가 불분명한 단축 URL이나 '무료 기프티콘·아이템' 링크를 누른 적이 있다</div>
+                            <div class="text-xs text-gray-400 mt-1">악성 앱(APK) 설치나 피싱 로그인 페이지로 연결될 위험이 큽니다.</div>
+                        </div>
+                    </label>
+
+                    <label class="glass-panel rounded-2xl p-4 flex items-start gap-3.5 cursor-pointer hover:border-white/25 transition-all select-none">
+                        <input type="checkbox" class="leak-checkbox mt-1 w-5 h-5 rounded accent-[#F4A28C] cursor-pointer" data-weight="15" data-tip="카페·학교·지하철의 개방형(자물쇠 없는) Wi-Fi에서는 비밀번호 입력이나 결제를 피하세요.">
+                        <div>
+                            <div class="text-sm sm:text-base font-medium text-white">카페·학교·공공장소의 개방형 무료 와이파이에서 로그인을 자주 한다</div>
+                            <div class="text-xs text-gray-400 mt-1">중간자 공격(MITM)으로 패킷이 감청될 수 있습니다.</div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Risk Score Result Dashboard (5 cols) -->
+                <div class="lg:col-span-5 glass-panel rounded-[24px] p-6 sm:p-7 sticky top-24">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">개인정보 노출 위험 지수</span>
+                        <span id="risk-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            안전 양호
+                        </span>
+                    </div>
+
+                    <div class="flex items-baseline gap-2 my-3">
+                        <span id="risk-score" class="font-display text-5xl sm:text-6xl font-bold text-white tracking-tight">0</span>
+                        <span class="text-xl text-gray-400 font-medium">%</span>
+                    </div>
+
+                    <div class="w-full h-3 bg-white/[0.07] rounded-full overflow-hidden mb-5">
+                        <div id="risk-bar" class="h-full w-0 bg-emerald-400 rounded-full transition-all duration-500"></div>
+                    </div>
+
+                    <div class="border-t border-white/[0.08] pt-4">
+                        <h3 class="text-xs font-semibold text-gray-300 mb-2.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb text-peachCoral"></i>
+                            <span>맞춤형 보안 처방전</span>
+                        </h3>
+                        <ul id="risk-recommendations" class="space-y-2 text-xs text-gray-400 leading-relaxed">
+                            <li class="text-emerald-400/90">✓ 현재 체크된 위험 습관이 없습니다. 아주 훌륭한 보안 습관을 유지하고 계시네요!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. TEEN PHISHING & SMISHING PREVENTION (3-Column Bento Cards + Quiz)
+    ====================================================================== -->
+    <section id="phishing-guide" class="py-20 px-4 sm:px-6 relative">
+        <div class="max-w-5xl mx-auto">
+            <!-- Section Heading (Matches "Our Benefits" centered layout) -->
+            <div class="text-center mb-12">
+                <span class="text-xs font-medium uppercase tracking-widest text-peachCoral">Our Security Benefits</span>
+                <h2 class="text-3xl sm:text-4xl font-semibold text-white mt-2 tracking-tight">10대를 위한 피싱·스미싱 예방법</h2>
+                <p class="text-sm sm:text-base text-gray-400 mt-3 max-w-xl mx-auto">
+                    청소년을 노리는 최신 문자 사기(스미싱)와 SNS 계정 탈취 수법을 미리 알고 예방하세요.
+                </p>
+            </div>
+
+            <!-- 3-Column Dark Glassmorphic Cards (Exact Reference Aesthetic) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Card 1: Text Focused -->
+                <div class="bg-cardDark border border-white/[0.08] rounded-[22px] p-7 flex flex-col justify-between min-h-[320px] hover:border-white/20 transition-all group">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-peachCoral mb-5 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white leading-snug">
+                            택배·기프티콘 사칭<br>스미싱 URL 차단
+                        </h3>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed mt-6">
+                        "선물이 도착했습니다", "주소지 불명으로 택배 반송" 등 문자 속 출처 불명 링크는 절대 누르지 마세요. 반드시 카카오톡 선물하기나 택배사 공식 앱에서 직접 조회해야 합니다.
+                    </p>
+                </div>
+
+                <!-- Card 2: Center 3D Iridescent Mini-Orb Visual Card (Matches Middle Card in Image) -->
+                <div class="bg-cardDark border border-white/[0.08] rounded-[22px] p-7 flex flex-col justify-between items-center text-center min-h-[320px] hover:border-white/20 transition-all relative overflow-hidden">
+                    <div class="text-xs text-gray-400 uppercase tracking-wider">2FA &amp; Account Shield</div>
+
+                    <!-- Mini 3D Iridescent Blob -->
+                    <div class="my-4 relative flex items-center justify-center">
+                        <div class="w-36 h-36 mini-iridescent-orb animate-float-slow flex items-center justify-center">
+                            <i class="fa-brands fa-instagram text-2xl text-white/80"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-semibold text-white leading-snug">
+                            SNS 계정 탈취 &amp; 사칭 방어
+                        </h3>
+                        <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                            인스타 블루배지·이벤트 DM 링크로 로그인을 유도하는 피싱을 주의하고, 2단계 인증(OTP)을 필수 설정하세요.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Text Focused -->
+                <div class="bg-cardDark border border-white/[0.08] rounded-[22px] p-7 flex flex-col justify-between min-h-[320px] hover:border-white/20 transition-all group">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-sky-400 mb-5 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-school-lock"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white leading-snug">
+                            학교·공공기관 사칭 및<br>대리입금 사기 예방
+                        </h3>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed mt-6">
+                        학교 안내문이나 경찰·기관을 사칭해 개인정보와 문자인증번호를 요구하면 100% 사기입니다. 고수익 알바나 콘서트 티켓 대리입금 유도도 단호히 거절하고 118에 신고하세요.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive Mini Phishing Detector Game -->
+            <div id="phishing-quiz" class="mt-14 glass-panel rounded-[24px] p-6 sm:p-8 border border-white/10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/[0.08]">
+                    <div>
+                        <span class="text-xs font-semibold text-peachCoral uppercase tracking-wider">Interactive Simulation</span>
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mt-1">실전! 피싱·스미싱 문자 판별 미니 퀴즈</h3>
+                    </div>
+                    <div class="text-xs text-gray-400 bg-white/[0.05] px-3.5 py-1.5 rounded-full self-start sm:self-auto">
+                        진행도: <strong id="quiz-progress" class="text-white">1 / 3</strong> · 점수: <strong id="quiz-score" class="text-peachCoral">0</strong>점
+                    </div>
+                </div>
+
+                <!-- Message Display Screen (Phone UI Mockup) -->
+                <div class="mt-6 max-w-2xl mx-auto">
+                    <div class="bg-obsidian border border-white/10 rounded-2xl p-5 sm:p-6 shadow-inner">
+                        <div class="flex items-center justify-between text-xs text-gray-500 mb-3">
+                            <span id="quiz-sender" class="font-mono text-gray-300">발신번호: 010-XXXX-XXXX</span>
+                            <span>방금 전</span>
+                        </div>
+                        <div id="quiz-message-box" class="bg-cardDark border border-white/[0.07] rounded-2xl rounded-tl-sm p-4 text-sm sm:text-base text-gray-200 leading-relaxed">
+                            [Web발신] 친구가 보낸 [스타벅스 아이스 아메리카노 T] 기프티콘이 도착했습니다. 유효기간 내 수령하세요: http://bit.ly/free-gift-kr99
+                        </div>
+                    </div>
+
+                    <!-- Answer Action Buttons -->
+                    <div id="quiz-buttons" class="grid grid-cols-2 gap-3 sm:gap-4 mt-5">
+                        <button type="button" onclick="submitQuizAnswer(false)" class="py-3.5 px-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>안전한 정상 메시지</span>
+                        </button>
+                        <button type="button" onclick="submitQuizAnswer(true)" class="py-3.5 px-4 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>피싱·스미싱 위험!</span>
+                        </button>
+                    </div>
+
+                    <!-- Explanation Feedback Box (Hidden until answered) -->
+                    <div id="quiz-feedback" class="hidden mt-5 rounded-2xl p-5 border transition-all">
+                        <div id="quiz-feedback-title" class="font-semibold text-base mb-1.5"></div>
+                        <p id="quiz-feedback-desc" class="text-xs sm:text-sm text-gray-300 leading-relaxed"></p>
+                        <button id="quiz-next-btn" type="button" onclick="nextQuizQuestion()" class="mt-4 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-obsidian hover:bg-gray-200 transition-colors cursor-pointer">
+                            다음 문제 풀기 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. FOOTER / STUDENT PROJECT INFO
+    ====================================================================== -->
+    <footer class="border-t border-white/[0.08] py-12 px-4 sm:px-6 bg-obsidian">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <div class="flex items-center justify-center sm:justify-start gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-peachCoral"></span>
+                    <span class="font-display font-semibold text-white">cybershield.teen</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-2 max-w-md">
+                    Protecting your data with outmost tech, empowering you with privacy everywhere.<br>
+                    고등학교 1학년 정보보안 진로 탐구 &amp; 청소년 디지털 리터러시 교육 프로젝트
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center sm:items-end gap-2 text-xs text-gray-400">
+                <div class="flex items-center gap-4">
+                    <span>해킹·스미싱 신고: <strong class="text-white">국번없이 118</strong></span>
+                    <span>경찰청 사이버수사국: <strong class="text-white">182</strong></span>
+                </div>
+                <span class="text-gray-600">© 2026 High School Cybersecurity Portfolio. All processing runs locally.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIC (Entropy Calculation, Generator, Simulator, Quiz)
+    ====================================================================== -->
+    <script>
+        // --- Helper: Custom Toast Message (No alert() used) ---
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const iconClass = type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-shield-halved text-peachCoral';
+            toast.className = 'glass-panel border border-white/15 text-white text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto';
+            toast.innerHTML = `<i class="fa-solid ${iconClass}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // --- 1. Password Strength & Crack-Time Analyzer ---
+        const pwInput = document.getElementById('password-input');
+        const togglePwBtn = document.getElementById('toggle-pw-btn');
+        const togglePwIcon = document.getElementById('toggle-pw-icon');
+        const copyPwBtn = document.getElementById('copy-pw-btn');
+        const generatePwBtn = document.getElementById('generate-pw-btn');
+
+        const strengthLabel = document.getElementById('strength-label');
+        const entropyBitsEl = document.getElementById('entropy-bits');
+        const strengthBar = document.getElementById('strength-bar');
+        const crackTimeDisplay = document.getElementById('crack-time-display');
+        const patternWarning = document.getElementById('pattern-warning');
+
+        // Toggle password visibility
+        togglePwBtn.addEventListener('click', () => {
+            const isPassword = pwInput.type === 'password';
+            pwInput.type = isPassword ? 'text' : 'password';
+            togglePwIcon.className = isPassword ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+        });
+
+        // Copy password to clipboard using fallback-safe execCommand
+        copyPwBtn.addEventListener('click', () => {
+            if (!pwInput.value) {
+                showToast('복사할 비밀번호를 먼저 입력하거나 생성해 주세요.');
+                return;
+            }
+            const tempInput = document.createElement('input');
+            tempInput.value = pwInput.value;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('비밀번호가 클립보드에 안전하게 복사되었습니다!', 'success');
+        });
+
+        // Cryptographically strong random password generator
+        generatePwBtn.addEventListener('click', () => {
+            const upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+            const lower = 'abcdefghijkmnopqrstuvwxyz';
+            const nums = '23456789';
+            const specials = '!@#$%^&*_-+=?';
+            const allChars = upper + lower + nums + specials;
+
+            const array = new Uint32Array(14);
+            window.crypto.getRandomValues(array);
+
+            // Guarantee at least one character from each category
+            let chars = [
+                upper[array[0] % upper.length],
+                lower[array[1] % lower.length],
+                nums[array[2] % nums.length],
+                specials[array[3] % specials.length]
+            ];
+
+            for (let i = 4; i < 14; i++) {
+                chars.push(allChars[array[i] % allChars.length]);
+            }
+
+            // Fisher-Yates shuffle
+            for (let i = chars.length - 1; i > 0; i--) {
+                const j = array[i] % (i + 1);
+                [chars[i], chars[j]] = [chars[j], chars[i]];
+            }
+
+            pwInput.value = chars.join('');
+            pwInput.type = 'text';
+            togglePwIcon.className = 'fa-regular fa-eye-slash';
+            analyzePassword(pwInput.value);
+            showToast('14자리 고강도 랜덤 비밀번호가 생성되었습니다.', 'success');
+        });
+
+        // Update individual checklist UI
+        function updateCheckItem(elementId, passed) {
+            const el = document.getElementById(elementId);
+            const icon = el.querySelector('i');
+            if (passed) {
+                el.classList.remove('text-gray-400', 'border-white/[0.06]');
+                el.classList.add('text-emerald-300', 'border-emerald-500/30', 'bg-emerald-500/10');
+                icon.className = 'fa-regular fa-circle-check text-emerald-400';
+            } else {
+                el.classList.remove('text-emerald-300', 'border-emerald-500/30', 'bg-emerald-500/10');
+                el.classList.add('text-gray-400', 'border-white/[0.06]');
+                icon.className = 'fa-regular fa-circle-xmark text-gray-500';
+            }
+        }
+
+        // Format seconds into readable Korean time units
+        function formatCrackTime(seconds) {
+            if (seconds < 0.01) return '즉시 (0.001초 미만)';
+            if (seconds < 1) return `${seconds.toFixed(2)}초 (즉시 해독)`;
+            if (seconds < 60) return `약 ${Math.round(seconds)}초`;
+            const minutes = seconds / 60;
+            if (minutes < 60) return `약 ${Math.round(minutes)}분`;
+            const hours = minutes / 60;
+            if (hours < 24) return `약 ${Math.round(hours)}시간`;
+            const days = hours / 24;
+            if (days < 365) return `약 ${Math.round(days)}일`;
+            const years = days / 365;
+            if (years < 10000) return `약 ${Math.round(years).toLocaleString()}년`;
+            if (years < 100000000) return `약 ${Math.round(years / 10000).toLocaleString()}만 년`;
+            return '수억 년 이상 (해독 불가능)';
+        }
+
+        // Main Password Entropy & Pattern Evaluation Engine
+        function analyzePassword(pw) {
+            if (!pw) {
+                strengthLabel.textContent = '입력 대기 중';
+                strengthLabel.className = 'text-gray-300 font-semibold';
+                entropyBitsEl.textContent = '0 bits';
+                strengthBar.style.width = '0%';
+                crackTimeDisplay.textContent = '-';
+                crackTimeDisplay.className = 'text-2xl sm:text-3xl font-bold text-white mt-2 tracking-tight';
+                patternWarning.textContent = '비밀번호를 입력하면 연속된 숫자, 키보드 배열, 연도 패턴 등을 실시간으로 검사합니다.';
+                patternWarning.className = 'text-sm font-medium text-gray-300 mt-2 leading-relaxed';
+                ['chk-length', 'chk-upper', 'chk-lower', 'chk-number', 'chk-special', 'chk-pattern'].forEach(id => updateCheckItem(id, false));
+                return;
+            }
+
+            const hasLength = pw.length >= 8;
+            const hasUpper = /[A-Z]/.test(pw);
+            const hasLower = /[a-z]/.test(pw);
+            const hasNumber = /[0-9]/.test(pw);
+            const hasSpecial = /[^A-Za-z0-9]/.test(pw);
+
+            // Detect common teen & keyboard patterns
+            const warnings = [];
+            if (/1234|2345|3456|4567|5678|6789|9876|8765|7654|6543|5432|4321|0000|1111/.test(pw)) {
+                warnings.push('연속되거나 반복되는 숫자 패턴(예: 1234, 0000)');
+            }
+            if (/qwerty|asdf|zxcv|qwer|abcd|password|admin|student|korea|love/i.test(pw)) {
+                warnings.push('키보드 배열(qwerty) 또는 흔히 쓰이는 영단어');
+            }
+            if (/200[5-9]|201[0-5]|199[0-9]|202[0-6]/.test(pw)) {
+                warnings.push('출생연도 또는 특정 연도로 추정되는 4자리 숫자');
+            }
+            if (/(.)\1{2,}/.test(pw)) {
+                warnings.push('동일한 문자가 3회 이상 연속 반복됨');
+            }
+
+            const noBadPattern = warnings.length === 0 && pw.length >= 6;
+
+            updateCheckItem('chk-length', hasLength);
+            updateCheckItem('chk-upper', hasUpper);
+            updateCheckItem('chk-lower', hasLower);
+            updateCheckItem('chk-number', hasNumber);
+            updateCheckItem('chk-special', hasSpecial);
+            updateCheckItem('chk-pattern', noBadPattern);
+
+            // Calculate Character Pool Size (N)
+            let poolSize = 0;
+            if (hasLower) poolSize += 26;
+            if (hasUpper) poolSize += 26;
+            if (hasNumber) poolSize += 10;
+            if (hasSpecial) poolSize += 32;
+            if (poolSize === 0) poolSize = 26;
+
+            // Shannon-inspired Brute-Force Entropy: L * log2(N)
+            let entropy = pw.length * Math.log2(poolSize);
+            // Penalize entropy if predictable patterns exist
+            if (warnings.length > 0) {
+                entropy = Math.max(12, entropy * 0.55);
+            }
+
+            const roundedEntropy = Math.round(entropy);
+            entropyBitsEl.textContent = `${roundedEntropy} bits`;
+
+            // Estimate combinations & crack time at 10 billion guesses/sec (1e10)
+            const combinations = Math.pow(2, entropy);
+            const crackSeconds = (combinations / 2) / 1e10;
+            crackTimeDisplay.textContent = formatCrackTime(crackSeconds);
+
+            // Determine Level & Color
+            let levelText = '';
+            let barColor = '';
+            let textColor = '';
+            let percentage = Math.min(100, Math.round((entropy / 85) * 100));
+
+            if (entropy < 32) {
+                levelText = '매우 위험 (즉시 변경 필요)';
+                barColor = 'bg-rose-500';
+                textColor = 'text-rose-400';
+            } else if (entropy < 48) {
+                levelText = '취약 (해킹 노출 위험)';
+                barColor = 'bg-orange-500';
+                textColor = 'text-orange-400';
+            } else if (entropy < 64) {
+                levelText = '보통 (대소문자/특수문자 추가 권장)';
+                barColor = 'bg-amber-400';
+                textColor = 'text-amber-300';
+            } else if (entropy < 80) {
+                levelText = '안전 (양호한 보안 수준)';
+                barColor = 'bg-emerald-400';
+                textColor = 'text-emerald-400';
+            } else {
+                levelText = '철통 보안 (최상위 안전 등급)';
+                barColor = 'bg-gradient-to-r from-emerald-400 to-cyan-400';
+                textColor = 'text-cyan-300';
+            }
+
+            strengthLabel.textContent = levelText;
+            strengthLabel.className = `${textColor} font-semibold`;
+            crackTimeDisplay.className = `text-2xl sm:text-3xl font-bold mt-2 tracking-tight ${textColor}`;
+            strengthBar.className = `h-full rounded-full transition-all duration-300 ${barColor}`;
+            strengthBar.style.width = `${Math.max(8, percentage)}%`;
+
+            // Update Pattern Warning Box
+            if (warnings.length > 0) {
+                patternWarning.innerHTML = `<span class="text-amber-400 font-semibold">주의 탐지:</span> ${warnings.join(', ')}이(가) 포함되어 추측 공격에 취약합니다.`;
+                patternWarning.className = 'text-xs sm:text-sm text-gray-200 mt-2 leading-relaxed';
+            } else if (pw.length < 12) {
+                patternWarning.innerHTML = `<span class="text-sky-400 font-semibold">양호:</span> 단순 패턴은 없으나, 길이를 12자 이상으로 늘리면 안전도가 기하급수적으로 올라갑니다.`;
+                patternWarning.className = 'text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed';
+            } else {
+                patternWarning.innerHTML = `<span class="text-emerald-400 font-semibold">완벽함:</span> 예측 가능한 패턴 없이 충분한 길이와 복잡도를 갖추고 있습니다!`;
+                patternWarning.className = 'text-xs sm:text-sm text-emerald-300 mt-2 leading-relaxed';
+            }
+        }
+
+        pwInput.addEventListener('input', (e) => analyzePassword(e.target.value));
+
+        // --- 2. Personal Data Leak Self-Check Simulator ---
+        const leakCheckboxes = document.querySelectorAll('.leak-checkbox');
+        const riskScoreEl = document.getElementById('risk-score');
+        const riskBarEl = document.getElementById('risk-bar');
+        const riskBadgeEl = document.getElementById('risk-badge');
+        const riskRecsEl = document.getElementById('risk-recommendations');
+        const resetLeakBtn = document.getElementById('reset-leak-btn');
+
+        function updateLeakRisk() {
+            let totalScore = 0;
+            const activeTips = [];
+
+            leakCheckboxes.forEach(cb => {
+                if (cb.checked) {
+                    totalScore += parseInt(cb.dataset.weight, 10);
+                    activeTips.push(cb.dataset.tip);
+                }
+            });
+
+            totalScore = Math.min(100, totalScore);
+            riskScoreEl.textContent = totalScore;
+            riskBarEl.style.width = `${totalScore}%`;
+
+            if (totalScore === 0) {
+                riskBadgeEl.textContent = '안전 양호';
+                riskBadgeEl.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                riskBarEl.className = 'h-full bg-emerald-400 rounded-full transition-all duration-500';
+                riskRecsEl.innerHTML = '<li class="text-emerald-400/90">✓ 현재 체크된 위험 습관이 없습니다. 아주 훌륭한 보안 습관을 유지하고 계시네요!</li>';
+            } else if (totalScore <= 35) {
+                riskBadgeEl.textContent = '주의 필요';
+                riskBadgeEl.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+                riskBarEl.className = 'h-full bg-amber-400 rounded-full transition-all duration-500';
+            } else if (totalScore <= 65) {
+                riskBadgeEl.textContent = '유출 경고';
+                riskBadgeEl.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-orange-500/15 text-orange-400 border border-orange-500/30';
+                riskBarEl.className = 'h-full bg-orange-500 rounded-full transition-all duration-500';
+            } else {
+                riskBadgeEl.textContent = '매우 위험';
+                riskBadgeEl.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30';
+                riskBarEl.className = 'h-full bg-rose-500 rounded-full transition-all duration-500';
+            }
+
+            if (activeTips.length > 0) {
+                riskRecsEl.innerHTML = activeTips.map(tip => `<li class="flex items-start gap-2"><span class="text-peachCoral mt-0.5">•</span><span>${tip}</span></li>`).join('');
+            }
+        }
+
+        leakCheckboxes.forEach(cb => cb.addEventListener('change', updateLeakRisk));
+        resetLeakBtn.addEventListener('click', () => {
+            leakCheckboxes.forEach(cb => cb.checked = false);
+            updateLeakRisk();
+            showToast('자가진단 항목이 초기화되었습니다.');
+        });
+
+        // --- 3. Interactive Phishing Detector Mini-Quiz ---
+        const quizQuestions = [
+            {
+                sender: '발신번호: 010-8492-XXXX',
+                message: '[Web발신] 친구가 보낸 [스타벅스 아이스 아메리카노 T] 기프티콘이 도착했습니다. 유효기간 내 수령하세요: http://bit.ly/free-gift-kr99',
+                isPhishing: true,
+                explanation: '전형적인 기프티콘 사칭 스미싱입니다! 정식 카카오톡 선물하기는 개인 휴대폰 번호(010)와 단축 URL(bit.ly)로 기프티콘을 발송하지 않습니다.'
+            },
+            {
+                sender: 'Instagram DM (@ig_verify_badge_help)',
+                message: '회원님의 계정이 커뮤니티 가이드라인을 위반하여 24시간 내 비활성화됩니다. 이의 제기를 하려면 아래 링크에서 로그인하세요: https://insta-help-center.net/login',
+                isPhishing: true,
+                explanation: '인스타그램 공식 계정을 사칭한 피싱(Phishing)입니다! 공식 도메인(instagram.com)이 아닌 유사 도메인으로 유도해 아이디와 비밀번호를 탈취하려는 수법입니다.'
+            },
+            {
+                sender: '발신번호: 1588-XXXX (학교 행정실 공식 번호)',
+                message: '[OO고등학교] 2026학년도 1학기 현장체험학습 신청서 제출 안내입니다. 가정통신문은 학교 공식 홈페이지 및 e알리미 앱에서 확인하시기 바랍니다.',
+                isPhishing: false,
+                explanation: '안전한 정상 안내 문자입니다! 출처 불명의 외부 링크(URL) 클릭이나 앱 설치, 개인정보·인증번호 입력을 요구하지 않고 공식 앱(e알리미) 확인을 안내하고 있습니다.'
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function renderQuizQuestion() {
+            const q = quizQuestions[currentQuizIdx];
+            document.getElementById('quiz-progress').textContent = `${currentQuizIdx + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-sender').textContent = q.sender;
+            document.getElementById('quiz-message-box').textContent = q.message;
+
+            document.getElementById('quiz-buttons').classList.remove('hidden');
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            quizAnswered = false;
+        }
+
+        function submitQuizAnswer(userSaysPhishing) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizQuestions[currentQuizIdx];
+            const isCorrect = (userSaysPhishing === q.isPhishing);
+            if (isCorrect) {
+                quizScore += 1;
+                document.getElementById('quiz-score').textContent = quizScore;
+            }
+
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const feedbackTitle = document.getElementById('quiz-feedback-title');
+            const feedbackDesc = document.getElementById('quiz-feedback-desc');
+            const nextBtn = document.getElementById('quiz-next-btn');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-500/30', 'bg-rose-500/10', 'border-rose-500/30');
+
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-emerald-500/10', 'border-emerald-500/30');
+                feedbackTitle.innerHTML = '<span class="text-emerald-400">정답입니다! 훌륭한 보안 감각을 가지고 계시네요.</span>';
+            } else {
+                feedbackBox.classList.add('bg-rose-500/10', 'border-rose-500/30');
+                feedbackTitle.innerHTML = '<span class="text-rose-400">아쉽습니다! 함정에 빠질 뻔했어요.</span>';
+            }
+
+            feedbackDesc.textContent = q.explanation;
+            nextBtn.textContent = currentQuizIdx < quizQuestions.length - 1 ? '다음 문제 풀기 →' : '퀴즈 다시 시작하기 ↻';
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIdx < quizQuestions.length - 1) {
+                currentQuizIdx += 1;
+            } else {
+                currentQuizIdx = 0;
+                quizScore = 0;
+                document.getElementById('quiz-score').textContent = '0';
+                showToast('피싱 판별 퀴즈를 처음부터 다시 시작합니다.');
+            }
+            renderQuizQuestion();
+        }
+    </script>
+</body>
+</html>
